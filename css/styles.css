@@ -1,0 +1,375 @@
+/* ==========================================================================
+   Juan Miguel Ríos | Smart Music Lab & Formación Integral
+   Diseño editorial educativo: secciones amplias y separadas + app nativa móvil
+   ========================================================================== */
+
+:root {
+    --primary-navy: #0f172a;
+    --accent-gold: #f59e0b;
+    --accent-gold-light: #fbbf24;
+    --accent-indigo: #4f46e5;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-top: env(safe-area-inset-top, 0px);
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Arimo', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    max-width: 100%;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+main, section, article, header, footer {
+    min-width: 0;
+}
+
+/* Espacio inferior suficiente para que la barra fija móvil nunca tape contenido */
+.app-main {
+    padding-bottom: calc(5.75rem + var(--safe-bottom));
+}
+
+@media (min-width: 1024px) {
+    .app-main {
+        padding-bottom: 0;
+    }
+}
+
+/* ==========================================================================
+   Splash Intro Screen (4.8s - 5.4s con ICO.jpeg)
+   ========================================================================== */
+#splash-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    padding-top: max(1.5rem, var(--safe-top));
+    padding-bottom: max(1.5rem, var(--safe-bottom));
+    background: radial-gradient(circle at 50% 42%, #111f3d 0%, #070d1a 58%, #03060d 100%);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.65s ease;
+}
+
+#splash-intro.is-hidden {
+    opacity: 0;
+    transform: scale(1.04);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.splash-emblem-wrap {
+    position: relative;
+    width: min(56vw, 220px);
+    height: min(56vw, 220px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: splashPopIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.splash-ring-outer {
+    position: absolute;
+    inset: -14px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(251, 191, 36, 0.25);
+    border-top-color: rgba(251, 191, 36, 0.85);
+    border-right-color: rgba(99, 102, 241, 0.55);
+    animation: splashSpin 6s linear infinite;
+}
+
+.splash-ring-glow {
+    position: absolute;
+    inset: -8px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, rgba(79, 70, 229, 0.14) 55%, transparent 72%);
+    filter: blur(16px);
+    animation: splashPulse 2.4s ease-in-out infinite;
+}
+
+.splash-logo-img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 9999px;
+    border: 2px solid rgba(251, 191, 36, 0.45);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 32px rgba(251, 191, 36, 0.22);
+}
+
+.splash-text-group {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: splashFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+}
+
+.splash-progress-track {
+    width: min(72vw, 240px);
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    margin-top: 1.75rem;
+}
+
+.splash-progress-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #6366f1 0%, #f59e0b 60%, #fde68a 100%);
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.6);
+    transition: width 0.1s linear;
+}
+
+@keyframes splashPopIn {
+    0% { opacity: 0; transform: scale(0.82); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes splashFadeUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes splashSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes splashPulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1.06); }
+}
+
+/* ==========================================================================
+   Hero Editorial (Estilo original mejorado con degradado moderno)
+   ========================================================================== */
+.hero-bg {
+    background:
+        linear-gradient(135deg, rgba(11, 19, 43, 0.88) 0%, rgba(15, 23, 42, 0.86) 50%, rgba(30, 27, 75, 0.92) 100%),
+        url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=2000') no-repeat center center / cover;
+}
+
+@media (min-width: 1024px) {
+    .hero-bg {
+        background-attachment: fixed;
+    }
+}
+
+.glass-btn {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.25s ease;
+}
+
+.glass-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(251, 191, 36, 0.5);
+}
+
+/* ==========================================================================
+   Tarjetas de Progresión y Smart Music Lab
+   ========================================================================== */
+.progression-card {
+    border-left: 4px solid transparent;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+@media (hover: hover) {
+    .progression-card:hover {
+        border-left-color: var(--accent-gold);
+        transform: translateX(6px);
+    }
+}
+
+.lab-card {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s ease,
+                border-color 0.28s ease;
+}
+
+@media (hover: hover) {
+    .lab-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
+/* ==========================================================================
+   Navegación Desktop (>= 1024px)
+   ========================================================================== */
+.main-nav-link {
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+.main-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2.5px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #4f46e5, #f59e0b);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+}
+
+.main-nav-link.is-active::after,
+.main-nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+/* ==========================================================================
+   Bottom Navigation Bar Fija (< 1024px: Móvil y Tablet)
+   ========================================================================== */
+.bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    padding-top: 0.45rem;
+    padding-bottom: max(0.5rem, var(--safe-bottom));
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 0 -8px 28px -6px rgba(15, 23, 42, 0.12);
+}
+
+.dark .bottom-nav {
+    box-shadow: 0 -10px 32px -6px rgba(0, 0, 0, 0.55);
+}
+
+.bottom-nav-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0.35rem 0.25rem;
+    border-radius: 1rem;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    min-width: 0;
+}
+
+.bottom-nav-item:active {
+    transform: scale(0.93);
+}
+
+.bottom-nav-item .nav-indicator {
+    position: absolute;
+    top: -0.45rem;
+    width: 0;
+    height: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #4f46e5, #f59e0b);
+    transition: width 0.25s ease;
+}
+
+.bottom-nav-item .nav-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 34px;
+    border-radius: 9999px;
+    transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bottom-nav-item .nav-color-icon {
+    opacity: 0.78;
+    transform: scale(0.94);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, filter 0.24s ease;
+}
+
+.bottom-nav-item.is-active .nav-color-icon {
+    opacity: 1;
+    transform: scale(1.1);
+    filter: drop-shadow(0 3px 8px rgba(79, 70, 229, 0.25));
+}
+
+.bottom-nav-item.is-active .nav-indicator {
+    width: 36px;
+}
+
+.nav-tab-inicio.is-active .nav-pill { background: rgba(99, 102, 241, 0.16); }
+.nav-tab-programas.is-active .nav-pill { background: rgba(16, 185, 129, 0.16); }
+.nav-tab-recursos.is-active .nav-pill { background: rgba(236, 72, 153, 0.16); }
+.nav-tab-contacto.is-active .nav-pill { background: rgba(244, 63, 94, 0.16); }
+
+.nav-tab-inicio.is-active .nav-label { color: #4f46e5; font-weight: 800; }
+.nav-tab-programas.is-active .nav-label { color: #059669; font-weight: 800; }
+.nav-tab-recursos.is-active .nav-label { color: #9333ea; font-weight: 800; }
+.nav-tab-contacto.is-active .nav-label { color: #e11d48; font-weight: 800; }
+
+.dark .nav-tab-inicio.is-active .nav-label { color: #818cf8; }
+.dark .nav-tab-programas.is-active .nav-label { color: #34d399; }
+.dark .nav-tab-recursos.is-active .nav-label { color: #f472b6; }
+.dark .nav-tab-contacto.is-active .nav-label { color: #fb7185; }
+
+/* ==========================================================================
+   Vistas Separadas (Cada sección tiene su propio espacio limpio)
+   ========================================================================== */
+.page-section {
+    display: none;
+}
+
+.page-section.is-active-page {
+    display: block;
+    animation: pageFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scrollbar utilities */
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.custom-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(245, 158, 11, 0.5) transparent;
+}
+.custom-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+    background: rgba(245, 158, 11, 0.5);
+    border-radius: 9999px;
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Juan Miguel Ríos | Smart Music Lab & Formación Integral",
+  "short_name": "Smart Music Lab",
+  "description": "Formación académica musical de alto nivel y Smart Music Lab con 34 herramientas interactivas.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070d1a",
+  "theme_color": "#0f172a",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "assets/ico-192.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/ico-512.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
